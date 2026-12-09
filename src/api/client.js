@@ -1,6 +1,7 @@
 const ACCESS_KEY = 'threadit_access_token';
 const REFRESH_KEY = 'threadit_refresh_token';
-export const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const DEFAULT_PROD_API = import.meta.env.PROD ? 'https://reddit-clone-new.onrender.com' : '';
+export const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_PROD_API).replace(/\/+$/, '');
 
 export function apiUrl(path) {
   if (!path) return API_BASE;
